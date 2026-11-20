@@ -651,6 +651,11 @@ public:
         return original_image.GetMemoryBlock();
     }
 
+    /// Returns true when the image is already initialized
+    [[nodiscard]] bool IsInitialized() const noexcept {
+        return initialized;
+    }
+
     /// Returns true when the image is already initialized and mark it as initialized
     /// Image pool: the deleted image's VkImages go to the runtime's pool instead of being
     /// destroyed, when eligible. Called once the GPU is done with them (TextureCache::TickFrame).
