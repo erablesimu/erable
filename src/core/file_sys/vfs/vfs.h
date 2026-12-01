@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <functional>
 #include <map>
 #include <memory>
@@ -200,6 +201,10 @@ public:
 
     VfsDirectory() = default;
     virtual ~VfsDirectory();
+
+    virtual std::shared_ptr<const std::atomic_bool> WatchWritebackErrors() {
+        return {};
+    }
 
     // Retrieves the file located at path as if the current directory was root. Returns nullptr if
     // not found.
