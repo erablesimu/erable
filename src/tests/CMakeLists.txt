@@ -328,6 +328,13 @@ create_target_directory_groups(tests)
 target_link_libraries(tests PRIVATE common core audio_core input_common video_core frontend_common tz ZLIB::ZLIB)
 target_link_libraries(tests PRIVATE ${PLATFORM_LIBRARIES} Catch2::Catch2WithMain Threads::Threads)
 
+add_executable(room_enet_tests core/room_enet.cpp)
+target_link_libraries(room_enet_tests PRIVATE enet::enet Catch2::Catch2WithMain ${PLATFORM_LIBRARIES})
+if (SOLARIS)
+    target_link_libraries(room_enet_tests PRIVATE socket nsl)
+endif()
+add_test(NAME room_enet_tests COMMAND room_enet_tests)
+
 add_executable(ncz_tests
     core/ncz_cache.cpp
     core/ncz_decompressor.cpp

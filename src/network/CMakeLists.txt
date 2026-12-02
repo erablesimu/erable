@@ -13,6 +13,7 @@ add_library(network STATIC
     packet.h
     room.cpp
     room.h
+    room_enet.h
     room_member.cpp
     room_member.h
     room_autojoin.cpp
