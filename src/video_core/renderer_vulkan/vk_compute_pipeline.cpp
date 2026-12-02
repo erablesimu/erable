@@ -639,7 +639,8 @@ bool ComputePipeline::Configure(Tegra::Engines::KeplerCompute& kepler_compute,
             for (u32 i = 0; i < desc.count; ++i, ++image_index) {
                 if (image_index != *shadow_index) {
                     static_cast<void>(texture_cache.GetImageView(views[image_index].id)
-                        .StorageView(desc.type, desc.format, desc.is_byte_addressed));
+                        .StorageView(desc.type, desc.format, desc.is_byte_addressed,
+                                     desc.read_format));
                 }
             }
         }
@@ -697,7 +698,8 @@ bool ComputePipeline::Configure(Tegra::Engines::KeplerCompute& kepler_compute,
                 const size_t view_index{static_cast<size_t>(views_it - views.data())};
                 auto& view{texture_cache.GetImageView((views_it++)->id)};
                 const VkImageView storage{view_index == *shadow_index ? shadow->view :
-                    view.StorageView(desc.type, desc.format, desc.is_byte_addressed)};
+                    view.StorageView(desc.type, desc.format, desc.is_byte_addressed,
+                                     desc.read_format)};
                 guest_descriptor_queue.AddImage(storage);
                 is_rescaled |= texture_cache.IsRescaling(view);
             }
