@@ -257,6 +257,7 @@ add_executable(tests
     common/slot_vector.cpp
     common/sparse_large_vector.cpp
     common/unique_function.cpp
+    common/utf_convert.cpp
     common/zstd_compression.cpp
     core/core_timing.cpp
     core/host_wait_margin.cpp
