@@ -866,6 +866,10 @@ void SDLDriver::InitJoystick(SDL_JoystickID joystick_id) {
         if (guid.uuid[5] == 0x05 && guid.uuid[4] == 0x7e &&
             (guid.uuid[8] == 0x06 || guid.uuid[8] == 0x07)) {
             LOG_WARNING(Input, "Preferring joycon driver for device index {}", joystick_id);
+            {
+                std::scoped_lock lock{joystick_map_mutex};
+                ignored_joysticks.insert(joystick_id);
+            }
             SDL_CloseJoystick(sdl_joystick);
             return;
         }
@@ -874,6 +878,10 @@ void SDLDriver::InitJoystick(SDL_JoystickID joystick_id) {
     if (Settings::values.enable_procon_driver) {
         if (guid.uuid[5] == 0x05 && guid.uuid[4] == 0x7e && guid.uuid[8] == 0x09) {
             LOG_WARNING(Input, "Preferring joycon driver for device index {}", joystick_id);
+            {
+                std::scoped_lock lock{joystick_map_mutex};
+                ignored_joysticks.insert(joystick_id);
+            }
             SDL_CloseJoystick(sdl_joystick);
             return;
         }
@@ -943,6 +951,14 @@ void SDLDriver::PumpEvents() {
         int joystick_count = 0;
         if (SDL_JoystickID* joysticks = SDL_GetJoysticks(&joystick_count)) {
             for (int i = 0; i < joystick_count; ++i) {
+                bool ignored = false;
+                {
+                    std::scoped_lock lock{joystick_map_mutex};
+                    ignored = ignored_joysticks.contains(joysticks[i]);
+                }
+                if (ignored) {
+                    continue;
+                }
                 if (GetSDLJoystickBySDLID(joysticks[i]) == nullptr) {
                     InitJoystick(joysticks[i]);
                 }
@@ -1027,6 +1043,10 @@ void SDLDriver::HandleGameControllerEvent(const SDL_Event& event) {
         break;
     }
     case SDL_EVENT_JOYSTICK_REMOVED:
+        {
+            std::scoped_lock lock{joystick_map_mutex};
+            ignored_joysticks.erase(event.jdevice.which);
+        }
         CloseJoystick(SDL_GetJoystickFromID(event.jdevice.which));
         break;
     case SDL_EVENT_JOYSTICK_ADDED:
