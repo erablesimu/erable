@@ -569,6 +569,7 @@ private:
     /// UpdateDynamicStates).
     bool far_plane_draw{};
     float depth_bias_slope_scale = 1.0f;
+    std::array<u32, 2> unclipped_rt_extent{};
     VertexInputState recorded_vertex_input;
     bool vertex_input_recorded{};
 
