@@ -27,6 +27,24 @@ version. Les sections suivantes gardent l'historique.
 - L'ancien explorateur de salons publics de yuzu ne s'ouvre plus : cliquer sur l'état du salon,
   en bas à droite, ouvre le panneau « En ligne » de l'accueil.
 
+**Correctifs repris de Lichii et d'Eglantine (décembre)**
+- Splatoon Raiders attend l'image en cours avant d'afficher ; Ocarina of Time garde l'historique
+  de son agrandissement quand la caméra bouge.
+- Accélération des dessins : un changement de la mémoire par le jeu n'est plus manqué (objets ou
+  textures périmés).
+- Salons en ligne : paquets limités à 1200 octets, pour les box qui coupent les plus gros.
+- Une trentaine d'instructions de shaders mieux traduites (décalages, champs de bits, demi et
+  double précision, opérations atomiques) : moins de plantages et de rendus faux.
+- Son : rééchantillonneur et limiteur corrigés. Processeur émulé : arithmétique et compteur
+  corrigés, invalidation du cache de code plus rapide.
+- Sauvegardes : une écriture qui échoue est signalée au lieu d'être donnée pour réussie.
+- Plus de vérifications des valeurs envoyées par les jeux (amiibo, NFC, textes, décodeur vidéo).
+- Gel du menu de Kirby Air Riders et démarrage HDR de Star Fox corrigés.
+- Transferts mémoire vers le GPU regroupés, réserve de mémoire vidéo pour les pics, décodage ASTC
+  plus économe ; profondeur 24 bits stockée en 32 bits sur les pilotes AMD.
+- La liste des jeux ignore les fichiers illisibles au lieu de bloquer.
+- Profils de manette aux noms accentués et manettes DSU corrigés.
+
 **Nouveaux correctifs repris de Lichii (fin novembre)**
 - Ocarina of Time : l'effet FSR ne reprend plus une ancienne image de la scène (scintillement).
 - Shaders : valeurs fixes gardées dans les branches, indicateurs du GPU et instructions de lecture

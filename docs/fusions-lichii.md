@@ -64,3 +64,12 @@ Règle :
   mémoire vidéo manque), fil de rendu GPU séparé (#2425, #2449), Optical Flow (#2386), boutique
   de mods, et les conflits #2470, #2481, #2466, #2542, #2517, #2485, #1640, #2502, #2411, #2576,
   #2591, #2605, #2606.
+- build de décembre (11 décembre 2026) : rattrapage des veilles du 28 novembre au 11 décembre.
+  #2662, #2664, #2624, #2622 (liste des tests adaptée), puis les commits de Lichii qui
+  s'appliquaient sans conflit, hors macOS/MoltenVK et outils internes (#2627 à #3134, et la série
+  de correctifs de shaders sans numéro du 9 au 11 décembre). Eglantine : la liste des jeux qui
+  ignore les fichiers illisibles et SHF.L.U32.HI. Retirés après coup parce qu'ils dépendent de
+  parties du planificateur Vulkan de Lichii que nous n'avons pas : #2652, #2797, #2889 ; et #3152
+  (profil de compte absent chez nous). Laissés de côté : leur rendu GPU séparé et ce qui en dépend
+  (eau, brouillard et 60 images/s d'Ocarina, #3197, #3206, #3246, #3259), le blocage en ligne de
+  Mario Kart World (#2784, en conflit), et la grosse branche NVN d'Eglantine.
