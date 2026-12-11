@@ -801,7 +801,7 @@ bool DmaPusher::Step() {
     return true;
 }
 
-LICHII_NO_INLINE bool DmaPusher::RunIncreasing3D(std::span<const CommandHeader> words,
+ERABLE_NO_INLINE bool DmaPusher::RunIncreasing3D(std::span<const CommandHeader> words,
                                                  size_t word_offset) {
     const u32 method = dma_state.method;
     const u32 count = dma_state.method_count;
