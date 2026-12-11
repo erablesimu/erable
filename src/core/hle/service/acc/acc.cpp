@@ -807,7 +807,7 @@ private:
         if (const auto account = Nextendo::LinkedAccount(); account && account->pid != 0) {
             return account->pid;
         }
-        return profile.Hash();
+        return profile_manager->GetLastOpenedUser().Hash();
     }
 
     void GetAccountId(HLERequestContext& ctx) {
