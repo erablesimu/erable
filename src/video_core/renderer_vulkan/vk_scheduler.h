@@ -169,6 +169,11 @@ public:
         return state.renderpass != VK_NULL_HANDLE;
     }
 
+    /// No render pass open nor a deferred clear waiting to open one
+    bool IsBetweenRenderPasses() const {
+        return state.renderpass == VK_NULL_HANDLE && deferred_clear.framebuffer == nullptr;
+    }
+
     /// Changes whenever a render pass begins or ends.
     u64 RenderPassSerial() const {
         return render_pass_serial;

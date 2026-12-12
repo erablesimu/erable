@@ -2444,7 +2444,7 @@ void RasterizerVulkan::MarkOcarinaEffectsIfAlive() {
 
 void RasterizerVulkan::DispatchCompute() {
     VideoCommon::Nx2Profile::Scope profile_scope{VideoCommon::Nx2Profile::Zone::Compute};
-    FlushWork();
+    FlushWork(true);
     gpu_memory->FlushCaching();
     if (frame_dump.Capturing()) {
         frame_dump.EndPass();
@@ -4205,7 +4205,7 @@ void RasterizerVulkan::LoadDiskResources(u64 title_id, std::stop_token stop_load
     pipeline_cache.LoadDiskResources(title_id, stop_loading, callback);
 }
 
-void RasterizerVulkan::FlushWork() {
+void RasterizerVulkan::FlushWork(bool ends_pass) {
 #ifdef __ANDROID__
     static constexpr bool android = true;
 #else
@@ -4243,7 +4243,15 @@ void RasterizerVulkan::FlushWork() {
         }();
         legacy_budget = forced_draws != 0 ? forced_draws : (device.IsMoltenVK() ? 128U : 4096U);
     }
-    auto action = SubmissionPolicy::Advance(draw_counter, native, android, budget, legacy_budget);
+    // From half the budget, a submit that ends no render pass of its own (between passes, before
+    // a dispatch or a render target change) goes early (Lichii #2481)
+    bool pass_boundary = false;
+    if (native && !android && draw_counter + 1 >= budget / 2 && draw_counter + 1 < budget) {
+        pass_boundary = ends_pass || scheduler.IsBetweenRenderPasses() ||
+                        (texture_cache.RenderTargetsDirty() && scheduler.IsRenderPassActive());
+    }
+    auto action = SubmissionPolicy::Advance(draw_counter, native, android, budget, legacy_budget,
+                                            pass_boundary);
     // The GPU has run out of work while the back records the next 128 draws: hand it what is
     // recorded now, so what waits on that work doesn't wait for all of it (Lichii #2466)
     if (action != SubmissionPolicy::Action::Flush && native && !android &&
