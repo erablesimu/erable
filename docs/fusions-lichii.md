@@ -73,3 +73,6 @@ Règle :
   (profil de compte absent chez nous). Laissés de côté : leur rendu GPU séparé et ce qui en dépend
   (eau, brouillard et 60 images/s d'Ocarina, #3197, #3206, #3246, #3259), le blocage en ligne de
   Mario Kart World (#2784, en conflit), et la grosse branche NVN d'Eglantine.
+- 12 décembre 2026 (optimisations Vulkan) : #2485 (sans son test, absent chez nous), #2466 et
+  #2481 portés à la main sur notre FlushWork. Laissé de côté : #2470, propre à DK Bananza et qui
+  tire leur outillage de diagnostic des dessins natifs.

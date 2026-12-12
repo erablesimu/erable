@@ -27,6 +27,15 @@ version. Les sections suivantes gardent l'historique.
 - L'ancien explorateur de salons publics de yuzu ne s'ouvre plus : cliquer sur l'état du salon,
   en bas à droite, ouvre le panneau « En ligne » de l'accueil.
 
+**Vulkan : le GPU attend moins**
+- Quand la carte graphique a fini son travail pendant qu'Erable prépare les dessins suivants,
+  Erable lui envoie tout de suite ce qui est prêt au lieu d'attendre 128 dessins (jeux Switch 2).
+  Mesuré chez Lichii sur Mario Kart World : environ 5 % de temps par image en moins.
+- À partir de la moitié de ce lot, l'envoi se fait à la fin d'une passe de rendu, où il ne coupe
+  rien, plutôt qu'au milieu de la suivante.
+- Une image retirée du cache reste en vie jusqu'à ce que le GPU et ses copies vers la mémoire
+  aient fini de s'en servir.
+
 **Correctifs repris de Lichii et d'Eglantine (décembre)**
 - Splatoon Raiders attend l'image en cours avant d'afficher ; Ocarina of Time garde l'historique
   de son agrandissement quand la caméra bouge.
