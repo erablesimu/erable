@@ -4243,7 +4243,15 @@ void RasterizerVulkan::FlushWork() {
         }();
         legacy_budget = forced_draws != 0 ? forced_draws : (device.IsMoltenVK() ? 128U : 4096U);
     }
-    switch (SubmissionPolicy::Advance(draw_counter, native, android, budget, legacy_budget)) {
+    auto action = SubmissionPolicy::Advance(draw_counter, native, android, budget, legacy_budget);
+    // The GPU has run out of work while the back records the next 128 draws: hand it what is
+    // recorded now, so what waits on that work doesn't wait for all of it (Lichii #2466)
+    if (action != SubmissionPolicy::Action::Flush && native && !android &&
+        scheduler.IdleGpuAwaitsWork()) {
+        draw_counter = 0;
+        action = SubmissionPolicy::Action::Flush;
+    }
+    switch (action) {
     case SubmissionPolicy::Action::None:
         break;
     case SubmissionPolicy::Action::Dispatch:
