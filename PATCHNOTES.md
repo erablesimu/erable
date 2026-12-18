@@ -27,6 +27,20 @@ version. Les sections suivantes gardent l'historique.
 - L'ancien explorateur de salons publics de yuzu ne s'ouvre plus : cliquer sur l'état du salon,
   en bas à droite, ouvre le panneau « En ligne » de l'accueil.
 
+**Corrections de décembre (Lichii et Eglantine)**
+- Audio : la file de son s'adapte à ce que demande la carte son, ce qui évite des coupures quand le
+  système audio réclame de gros blocs (PipeWire, certains casques Bluetooth). Plusieurs plantages
+  possibles du moteur de rendu audio et de la gestion des sorties sont corrigés.
+- Manettes : une manette branchée pendant le chargement d'un jeu est reconnue ; s'il n'y en a
+  qu'une, elle est attribuée au joueur 1. Un bouton peut avoir une seconde touche.
+- Affichage : couleurs de l'image finale gardées dans le bon ordre sur certains pilotes, HDR10
+  plus fidèle, nouveau format d'écran 32:9, captures en très haute définition protégées.
+- Shaders Switch 2 : une cinquantaine de corrections de traduction (doubles, dégradés, surfaces,
+  conversions) et des programmes invalides refusés au lieu de faire planter Erable.
+- Le geometry stage expérimental n'est plus actif par défaut.
+- Chargement : les fichiers de jeu, de mise à jour, de patch et de triche mal formés sont refusés
+  proprement au lieu de faire planter Erable ; clavier logiciel plus fiable.
+
 **Vulkan : le GPU attend moins**
 - Quand la carte graphique a fini son travail pendant qu'Erable prépare les dessins suivants,
   Erable lui envoie tout de suite ce qui est prêt au lieu d'attendre 128 dessins (jeux Switch 2).

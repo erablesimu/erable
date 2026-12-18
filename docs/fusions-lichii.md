@@ -76,3 +76,11 @@ Règle :
 - 12 décembre 2026 (optimisations Vulkan) : #2485 (sans son test, absent chez nous), #2466 et
   #2481 portés à la main sur notre FlushWork. Laissé de côté : #2470, propre à DK Bananza et qui
   tire leur outillage de diagnostic des dessins natifs.
+
+- 18 décembre 2026 (rattrapage depuis le 11 décembre) : 116 commits de Lichii repris tels quels,
+  #3213 et #3583 portés à la main, 4 commits audio et le geometry stage opt-in d'Eglantine.
+  Non applicables chez nous : #3239 (pas de RescheduleEvent), #3330 (pas de lecture déléguée),
+  #3527 (dépend de leur BufferArena). Laissés de côté : la partie en réseau local de Mario Kart
+  World d'Eglantine (conflits dans 6 fichiers réseau, travail à part), les attachements de couleur
+  en double (surtout MoltenVK), les vibrations HD DualSense, le DLSS de Scarlet, le HMMA Intel
+  Xe2, Android, Panorama, et une centaine de commits en conflit (chargeurs, shaders, NUP).
