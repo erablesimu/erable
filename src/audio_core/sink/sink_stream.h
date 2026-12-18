@@ -282,6 +282,8 @@ protected:
     std::string name{};
 
 private:
+    u32 PlaybackQueueLimit(u32 minimum_blocks, u32 extra_blocks) const;
+
     /// Ring buffer of the samples waiting to be played or consumed
     /// Samples the ring below holds, across all channels
     static constexpr std::size_t SampleRingCapacity = 0x10000;
@@ -310,9 +312,13 @@ private:
     /// When the host last asked this output stream for samples (steady clock, ns), 0 before
     /// the first time: a stream that stops asking without reporting an error is reopened too
     std::atomic<s64> last_callback_ns{};
-    /// Largest number of frames the host device has asked for in one callback (sysmix streams)
+    /// Largest host callback in frames: recent for renderer, lifetime for sysmix
     std::atomic<u64> largest_request_frames{};
-    /// The ring size for audio out buffers (usually 4, rarely 2 or 8)
+    /// Renderer request history, owned by the host callback
+    u64 request_window_max{};
+    u64 request_previous_max{};
+    u32 request_window_callbacks{};
+    /// Nominal number of queued buffers before adapting to the host
     u32 max_queue_size{};
     /// Locks access to sample count tracking info
     std::mutex sample_count_lock;
