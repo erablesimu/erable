@@ -36,6 +36,21 @@ namespace Vulkan {
 
 namespace {
 
+constexpr std::array<VkFormat, 2> SwapchainViewFormats(VkFormat format) {
+    switch (format) {
+    case VK_FORMAT_R8G8B8A8_UNORM:
+        return {format, VK_FORMAT_R8G8B8A8_SRGB};
+    case VK_FORMAT_R8G8B8A8_SRGB:
+        return {format, VK_FORMAT_R8G8B8A8_UNORM};
+    case VK_FORMAT_B8G8R8A8_UNORM:
+        return {format, VK_FORMAT_B8G8R8A8_SRGB};
+    case VK_FORMAT_B8G8R8A8_SRGB:
+        return {format, VK_FORMAT_B8G8R8A8_UNORM};
+    default:
+        return {format, VK_FORMAT_UNDEFINED};
+    }
+}
+
 /// Streamline's DLSS Frame Generation presents and paces the frames in this format. Turning it
 /// on or off changes the present mode, which recreates the swapchain as NVIDIA asks.
 bool FrameGenPresents([[maybe_unused]] VkFormat format) {
@@ -448,24 +463,16 @@ void Swapchain::CreateSwapchain(const VkSurfaceCapabilitiesKHR& capabilities) {
         swapchain_ci.queueFamilyIndexCount = static_cast<u32>(queue_indices.size());
         swapchain_ci.pQueueFamilyIndices = queue_indices.data();
     }
-    // According to Vulkan spec, when using VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR,
-    // the base format (imageFormat) MUST be included in pViewFormats
-    const std::array view_formats{
-        swapchain_ci.imageFormat,  // Base format MUST be first
-        VK_FORMAT_B8G8R8A8_UNORM,
-        VK_FORMAT_B8G8R8A8_SRGB,
-#ifdef __ANDROID__
-        VK_FORMAT_R8G8B8A8_UNORM,  // Android may use RGBA
-        VK_FORMAT_R8G8B8A8_SRGB,
-#endif
-    };
+    // The base format comes first, then only its UNORM/sRGB partner in the same channel order:
+    // views in another channel order swap red and blue on some drivers (PowerVR).
+    const auto view_formats = SwapchainViewFormats(swapchain_ci.imageFormat);
     VkImageFormatListCreateInfo format_list{
         .sType = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR,
         .pNext = nullptr,
         .viewFormatCount = static_cast<u32>(view_formats.size()),
         .pViewFormats = view_formats.data(),
     };
-    if (device.IsKhrSwapchainMutableFormatEnabled() &&
+    if (view_formats[1] != VK_FORMAT_UNDEFINED && device.IsKhrSwapchainMutableFormatEnabled() &&
         surface_format.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) {
         format_list.pNext = std::exchange(swapchain_ci.pNext, &format_list);
         swapchain_ci.flags |= VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR;
