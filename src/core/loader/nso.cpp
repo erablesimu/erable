@@ -202,7 +202,7 @@ std::optional<VAddr> AppLoader_NSO::LoadModule(Kernel::KProcess& process, Core::
     const auto& data_segment = nso_header.segments[2];
     const bool page_aligned = std::all_of(
         nso_header.segments.begin(), nso_header.segments.end(), [](const NSOSegmentHeader& s) {
-            return (s.location & Core::Memory::LICHII_PAGEMASK) == 0;
+            return (s.location & Core::Memory::ERABLE_PAGEMASK) == 0;
         });
     if (!page_aligned || text_segment.location != 0 ||
         u64{text_segment.location} + text_segment.size > rodata_segment.location ||
